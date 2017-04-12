@@ -1,1 +1,1 @@
-Welcome to the behavior-engine wiki!
+General overview [here](https://github.com/acgaudette/behavior-engine/wiki/Outline).
