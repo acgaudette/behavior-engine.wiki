@@ -15,6 +15,7 @@ Unless noted otherwise, everything below can be altered dynamically at runtime a
 * The abstract scoring method `Score(interaction, targets)` returns a `float`--the **Interaction** and target combo with the highest score is performed in `Poll()`
 * _Possible_ targets are determined via the virtual `Targets(interaction)` method
 * The virtual `Reaction(interaction, host)` and `Observation(interaction, host, targets)` methods should evaluate their return values (**Effects** to perform) based on the relative difference between self, host, and target **Attributes** (among other metrics); by default, they return `null` (no effect)
+* Example [extension](https://github.com/acgaudette/behavior-engine/blob/master/examples/templates/EntityTemplate.cs)
 
 ## Attribute
 * **Attribute** _prototypes_ describe how to instantiate and maintain a particular **Attribute**
@@ -57,7 +58,6 @@ Unless noted otherwise, everything below can be altered dynamically at runtime a
 
 ### Notes
 
-* Can have multiple **Repositories**
 * **Repository** implementations usually contain additional domain-specific data and act as a reference point for a system
 * When an **Entity** `Subscribe`'s to a **Repository**, it instantiates the **Attribute** prototypes from the **Repository**'s reference pool
 * Inter-repo operations will not break the system (_e.g._ if a particular target **Entity** does not have the **Attribute** specified in an **Effect** **Modifier**, nothing will happen)
