@@ -11,9 +11,10 @@ Unless noted otherwise, everything below can be altered dynamically at runtime a
 
 ### Notes
 
+* The **Attributes** and **Interactions** are actually stored in a **Repository** (see below)
 * The abstract scoring method `Score(interaction, targets)` returns a `float`--the **Interaction** and target combo with the highest score is performed in `Poll()`
-* _Possible_ targets are determined via the virtual `GetTargets(interaction)` method
-* The virtual `GetReaction(interaction, host)` and `GetObservation(interaction, host, targets)` methods should evaluate their return values (**Effects** to perform) based on the relative difference between self, host, and target **Attributes** (among other metrics); by default, they return `null` (no effect)
+* _Possible_ targets are determined via the virtual `Targets(interaction)` method
+* The virtual `Reaction(interaction, host)` and `Observation(interaction, host, targets)` methods should evaluate their return values (**Effects** to perform) based on the relative difference between self, host, and target **Attributes** (among other metrics); by default, they return `null` (no effect)
 
 ## Attribute
 * **Attribute** _prototypes_ describe how to instantiate and maintain a particular **Attribute**
@@ -24,6 +25,7 @@ Unless noted otherwise, everything below can be altered dynamically at runtime a
 
 * The initial value function can _e.g._ return a constant, or a random value from a distribution
 * The framework contains a concrete prototype, `NormalizedAttribute` (extends `Attribute<float>`), which limits instance state to values between 0 and 1
+* See [modules/float](https://github.com/acgaudette/behavior-engine/tree/master/modules/float)
 
 ## Interaction
 
@@ -34,7 +36,7 @@ Unless noted otherwise, everything below can be altered dynamically at runtime a
 
 ### Notes
 
-* Observers are determined via the virtual `GetObservers(host, targets)` method
+* Observers are determined via the virtual `Observers(host, targets)` method
 
 ## Effect
 
@@ -47,15 +49,17 @@ Unless noted otherwise, everything below can be altered dynamically at runtime a
 * Offsets an **Attribute** state by a specific value
 * The abstract `Modify(instance)` method allows for complex modifications when extending
 
-## Class
+## Repository (`IRepository`)
 
-* Set of **Attributes**, **Interactions**, and **Effects**
-* **Entities** can subscribe to a **Class**
+* Set of **Attributes** and **Interactions**
+* Every **Entity** has a local **Repository**, which can point to a "global" instance if necessary
 
 ### Notes
 
-* Can have multiple **Classes**
-* Inter-class operations will not break the system (_e.g._ if a particular target **Entity** does not have the **Attribute** specified in an **Effect Modifier**, nothing will happen)
+* Can have multiple **Repositories**
+* **Repository** implementations usually contain additional domain-specific data and act as a reference point for a system
+* When an **Entity** `Subscribe`'s to a **Repository**, it instantiates the **Attribute** prototypes from the **Repository**'s reference pool
+* Inter-repo operations will not break the system (_e.g._ if a particular target **Entity** does not have the **Attribute** specified in an **Effect** **Modifier**, nothing will happen)
 
 ## Universe
 
@@ -67,7 +71,7 @@ Unless noted otherwise, everything below can be altered dynamically at runtime a
 
 # Flow
 
-Beforehand, **Entities** and one or more **Classes** (**Attributes**, **Interactions**, **Effects**/**Modifiers**) may be created or generated, after which each **Entity** subscribes to a **Class** and/or joins a **Universe** if desired. These can also evolve at runtime.
+Beforehand, **Entities** and one or more **Repositories** (generally **Attributes**, **Interactions**, **Effects**/**Modifiers**) may be created or generated, after which each **Entity** subscribes to a **Repository** and/or joins a **Universe** if desired. These can also evolve at runtime.
 
 1. An **Entity** is polled
 2. The **Entity** determines which **Entities** to target and which **Interaction** to perform
