@@ -49,10 +49,11 @@ Unless noted otherwise, everything below can be altered dynamically at runtime a
 * Offsets an **Attribute** state by a specific value
 * The abstract `Modify(instance)` method allows for complex modifications when extending
 
-## Repository (`IRepository`)
+## Repository
 
 * Set of **Attributes** and **Interactions**
 * Every **Entity** has a local **Repository**, which can point to a "global" instance if necessary
+* (`IRepository`)
 
 ### Notes
 
